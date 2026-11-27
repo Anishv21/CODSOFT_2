@@ -1,32 +1,78 @@
+Task 2: Restaurant Ordering Platform
+
 # DineDesk – Restaurant Ordering Platform
 
-Full-stack restaurant ordering and table-management demo using Next.js, Node.js, PostgreSQL, Prisma ORM and Tailwind CSS.
+## Project Overview
+DineDesk is a full-stack restaurant management and ordering platform that helps restaurants manage digital menus, customer orders, table reservations, and kitchen operations.
 
 ## Features
-- Dashboard with live database counts and paid revenue
-- Digital menu grouped by category with sample items
-- Cart and order placement saved to PostgreSQL
-- Kitchen order board with order status updates
-- Table reservation requests and status updates
-- Restaurant table inventory (12 demo tables)
-- REST APIs for menu, orders, reservations, tables and dashboard
+- Digital food menu with categories
+- Add items to cart
+- Place restaurant orders
+- Kitchen dashboard for managing orders
+- Update order status
+- Table reservation management
+- Restaurant table management
+- Dashboard with order and revenue statistics
 
-## Setup (Windows + VS Code)
-1. Extract the ZIP and open `DineDesk_FullStack` in VS Code.
-2. Open Terminal → New Terminal.
-3. Run `npm.cmd install`.
-4. Create `.env` in the project root (same level as `package.json`) with:
-   `DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/dinedesk?schema=public"`
-   URL-encode special characters in the password (`@` → `%40`, `#` → `%23`, `%` → `%25`). Never share `.env`.
-5. In pgAdmin, create database `dinedesk` under PostgreSQL 19 (owner `postgres`).
-6. Run `npx.cmd prisma migrate dev --name init`.
-7. Run `npx.cmd prisma db seed` (if this does not work, run `npx.cmd tsx prisma/seed.ts`).
-8. Start with `npm.cmd run dev`.
-9. Open http://localhost:3000.
+## Technology Stack
+- Next.js
+- React.js
+- Node.js
+- TypeScript
+- Tailwind CSS
+- PostgreSQL
+- Prisma ORM
 
-## Notes
-- Keep the terminal running while using the app.
-- This is a college/demo starter, not production-ready.
-- No real payment gateway is connected; payment status is stored as a field only.
-- No login/authentication is included. Add secure staff/admin authentication before public deployment.
-- Reservations are recorded and manageable, but automatic table assignment and time-slot conflict prevention are not implemented.
+## Installation & Setup
+
+1. Download or extract the project.
+2. Open `DineDesk_FullStack` in VS Code.
+3. Open the terminal.
+4. Install dependencies:
+
+```bash
+npm.cmd install
+```
+
+5. Create a PostgreSQL database named `dinedesk`.
+6. Create a `.env` file in the project root:
+
+```env
+DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/dinedesk?schema=public"
+```
+
+7. Run database migration:
+
+```bash
+npx.cmd prisma migrate dev --name init
+```
+
+8. Add sample data:
+
+```bash
+npx.cmd prisma db seed
+```
+
+9. Start the application:
+
+```bash
+npm.cmd run dev
+```
+
+10. Open in browser:
+
+http://localhost:3000
+
+## Project Purpose
+DineDesk aims to simplify restaurant operations by providing a centralized platform for digital ordering, reservations, kitchen management, and restaurant administration.
+
+## Future Improvements
+- Online payment gateway
+- Customer login and registration
+- Order tracking
+- Automatic table allocation
+- Email notifications
+
+## Author
+Developed as an internship project.
