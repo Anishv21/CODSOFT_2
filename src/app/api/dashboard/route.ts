@@ -1,0 +1,2 @@
+import {NextResponse} from "next/server";import {prisma} from "@/lib/prisma";
+export async function GET(){try{const [orders,reservations,menuItems,tables,revenue]=await Promise.all([prisma.order.count(),prisma.reservation.count(),prisma.menuItem.count(),prisma.restaurantTable.count(),prisma.order.aggregate({where:{payment:"PAID"},_sum:{total:true}})]);return NextResponse.json({orders,reservations,menuItems,tables,revenue:revenue._sum.total??0});}catch{return NextResponse.json({error:"Could not load dashboard"},{status:500});}}
